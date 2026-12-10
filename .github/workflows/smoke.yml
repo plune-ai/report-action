@@ -20,7 +20,7 @@ jobs:
     name: "GitHub Action · report-action · JUnit · results and a file arrive, outputs are set"
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Start the local Plune API stub
         run: |
@@ -57,7 +57,7 @@ jobs:
       run:
         shell: bash   # the steps below are bash (&, $(seq)); the Windows default would be pwsh
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Start the local Plune API stub
         run: |
@@ -94,7 +94,7 @@ jobs:
     name: "GitHub Action · report-action · Allure · an allure-results folder arrives with its attachment"
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Start the local Plune API stub
         run: |
@@ -127,7 +127,7 @@ jobs:
     name: "GitHub Action · report-action · JUnit · a missing attachment is counted and does not fail the step"
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Start the local Plune API stub
         run: |
@@ -160,7 +160,7 @@ jobs:
     name: "GitHub Action · report-action · JUnit · fail-on-missing-attachments turns the step red, results still sent"
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Start the local Plune API stub
         run: |
@@ -201,7 +201,7 @@ jobs:
     name: "GitHub Action · report-action · JUnit · fail-on-failures turns the step red on a failed test"
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Start the local Plune API stub
         run: |
@@ -245,7 +245,7 @@ jobs:
     env:
       RESULTS_DIR: ${{ github.workspace }}/dotnet-results   # the logger writes here, and the test saves its file here
     steps:
-      - uses: actions/checkout@v6.1.0
+      - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v6.0.0
         with:
           dotnet-version: '10.0.402'
@@ -300,7 +300,7 @@ jobs:
     name: "GitHub Action · report-action · Gradle · gradle test with allure-jupiter: 4 results from two classes and the attached file arrive"
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6.1.0
+      - uses: actions/checkout@v7
       - uses: actions/setup-java@v6.1.0
         with:
           distribution: temurin
@@ -366,7 +366,7 @@ jobs:
     name: "GitHub Action · report-action · Maven · mvn test with allure-jupiter: 4 results from two classes and the attached file arrive"
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6.1.0
+      - uses: actions/checkout@v7
       - uses: actions/setup-java@v6.1.0
         with:
           distribution: temurin
@@ -429,7 +429,7 @@ jobs:
     name: "GitHub Action · report-action · Maven · surefire-reports folder: 4 results from two classes"
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6.1.0
+      - uses: actions/checkout@v7
       - uses: actions/setup-java@v6.1.0
         with:
           distribution: temurin
@@ -485,7 +485,7 @@ jobs:
     name: "GitHub Action · report-action · Gradle · build/test-results/test folder: 4 results from two classes"
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6.1.0
+      - uses: actions/checkout@v7
       - uses: actions/setup-java@v6.1.0
         with:
           distribution: temurin

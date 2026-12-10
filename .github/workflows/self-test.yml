@@ -45,7 +45,7 @@ jobs:
       API_URL: https://beta-api.plune.ai
       RUN_KEY: self-test-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - id: first
         uses: ./
