@@ -246,7 +246,7 @@ jobs:
       RESULTS_DIR: ${{ github.workspace }}/dotnet-results   # the logger writes here, and the test saves its file here
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-dotnet@v6.0.0
+      - uses: actions/setup-dotnet@v6.1.0
         with:
           dotnet-version: '10.0.402'
 
