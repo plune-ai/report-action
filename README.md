@@ -228,6 +228,7 @@ shared-run: 'true'   # leave the run open for the jobs still reporting
 
 `shared-run` goes on every job except the one that ends the run (see
 [`examples/shards.yml`](./examples/shards.yml)). Without `key`, each import is its own run.
+An import into a run that is already closed delivers nothing and fails the step (CLI 0.49.0 or newer).
 
 ### Sharded runs that close themselves
 
@@ -326,7 +327,7 @@ and the path from the report), and `missing-attachments` counts them. Set
   against a Plune test project on beta, on every push to `main`, by hand, and on pull requests from
   branches of this repository (not forks: they get no secrets). It proves the JUnit fixture arrives
   whole (3 results, 1 file, nothing lost), that a second import with the same `key` lands in the same
-  run instead of opening another and counts nothing twice, and that a report naming a missing file still
+  run instead of opening another, counts nothing twice and fails the step, and that a report naming a missing file still
   sends its results, keeps the step green and leaves a warning on the job. It also checks that the repeated
   imports made no second case for any of the three tests. Afterwards the runs are deleted: the ones the
   CLI printed an address for and the ones Plune finds by the job's keys, so a run that opened and then
