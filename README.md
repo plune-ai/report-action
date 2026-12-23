@@ -228,6 +228,7 @@ shared-run: 'true'   # leave the run open for the jobs still reporting
 
 `shared-run` goes on every job except the one that ends the run (see
 [`examples/shards.yml`](./examples/shards.yml)). Without `key`, each import is its own run.
+An import into a run that is already closed delivers nothing and fails the step (CLI 0.49.0 or newer).
 
 ### Sharded runs that close themselves
 
@@ -265,7 +266,7 @@ See [`examples/shards-auto-close.yml`](./examples/shards-auto-close.yml).
 | `run-title` | | Title of the run (`PLUNE_RUN_TITLE`). |
 | `env` | | Environment the tests ran against, e.g. `staging` (`PLUNE_ENV`). |
 | `labels` | | Run labels (`PLUNE_LABELS`), comma-separated or one per line. |
-| `api-url` | | Plune API address (`PLUNE_API_URL`). Empty: the CLI default. |
+| `api-url` | | Plune API address (`PLUNE_API_URL`). Empty: the CLI default, `https://api.plune.ai` since CLI 0.40.0. If your account is on the beta, set `https://beta-api.plune.ai`: a token works only on the server that issued it. |
 | `key` | | Run key shared by several jobs (`--key`). Include `github.run_attempt`. |
 | `shared-run` | `false` | Leave the run open for the jobs still reporting (`PLUNE_SHARED_RUN`). |
 | `shard` | | This job is shard `k/N`, for example `2/4` (`PLUNE_SHARD`). Plune closes the run when all N shards have reported. Use with `key`. |
@@ -273,7 +274,7 @@ See [`examples/shards-auto-close.yml`](./examples/shards-auto-close.yml).
 | `fail-on-missing-attachments` | `false` | Fail the step when a file the report names is not there. The results are sent either way. |
 | `fail-on-failures` | `false` | Fail the step on the platform's verdict (a failed or broken result that is not muted, or an expected case that never ran). Off: a red test does not fail the import. |
 | `working-directory` | `.` | Directory the `report` path is relative to. |
-| `cli-version` | `0.36.0` | Exact version of `@plune-ai/cli` to run. Pinned; floating tags such as `latest` are refused. |
+| `cli-version` | `0.53.5` | Exact version of `@plune-ai/cli` to run. Pinned; floating tags such as `latest` are refused. |
 
 ## Outputs
 
@@ -311,8 +312,8 @@ and the path from the report), and `missing-attachments` counts them. Set
 - Runners: Linux, macOS and Windows. The step runs in `bash`: on Windows that must be Git Bash, which
   GitHub-hosted runners have. On a self-hosted Windows runner put Git Bash on `PATH` ahead of
   `C:\Windows\System32\bash.exe` (WSL), or the step runs inside WSL. On Windows, use `cli-version`
-  0.28.0 or newer: 0.25.0 to 0.27.0 need `better-sqlite3`, which has no prebuilt binary for the action's
-  node 20, so npx compiles it, and on `windows-latest` that fails after about 90 s; from 0.28.0 it is
+  0.28.0 or newer: 0.25.0 to 0.27.0 need `better-sqlite3`, which npx may have to compile, and on
+  `windows-latest` that failed after about 90 s; from 0.28.0 it is
   optional and `run import` does not load it. When npx fails before the CLI prints anything, set
   `npm_config_foreground_scripts: 'true'` in the job's `env:` to see why. The smoke workflow runs the
   action on Linux and, for a JUnit report, on Windows; macOS is not run.
@@ -326,7 +327,7 @@ and the path from the report), and `missing-attachments` counts them. Set
   against a Plune test project on beta, on every push to `main`, by hand, and on pull requests from
   branches of this repository (not forks: they get no secrets). It proves the JUnit fixture arrives
   whole (3 results, 1 file, nothing lost), that a second import with the same `key` lands in the same
-  run instead of opening another and counts nothing twice, and that a report naming a missing file still
+  run instead of opening another, counts nothing twice and fails the step, and that a report naming a missing file still
   sends its results, keeps the step green and leaves a warning on the job. It also checks that the repeated
   imports made no second case for any of the three tests. Afterwards the runs are deleted: the ones the
   CLI printed an address for and the ones Plune finds by the job's keys, so a run that opened and then
