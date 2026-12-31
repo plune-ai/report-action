@@ -36,7 +36,8 @@ concurrency:
 jobs:
   beta:
     name: "GitHub Action · report-action · JUnit · live on beta: the fixture arrives, a re-run with the same key joins the same run, a missing file does not fail the step"
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    # A run Dependabot starts gets no repository secrets, so it has no token to reach the beta with. The push to main runs this check.
+    if: github.actor != 'dependabot[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
